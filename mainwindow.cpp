@@ -18,14 +18,17 @@ mainWindow::mainWindow(QWidget *parent)
 
 
     //--------------------
-    //ENTIRE UART CORE TT
+    //ENTIRE UART CORE TG
     //--------------------
     uartThread = new QThread(this);
     uartWorker = new uartHandler();
     uartWorker->moveToThread(uartThread);
-    QObject::connect(uartThread, SIGNAL(finished()), uartWorker, SLOT(deleteLater()));                          //TT
-    QObject::connect(this, SIGNAL(moveOrder(QByteArray)), uartWorker, SLOT(sendData(QByteArray)));              //TT
-    QObject::connect(uartWorker, SIGNAL(processBuffer(QByteArray)), this, SLOT(processFetchOrder(QByteArray))); //TT
+    QObject::connect(uartThread, &QThread::started, uartWorker, &uartHandler::start);
+    uartThread->start();
+
+    QObject::connect(uartThread, SIGNAL(finished()), uartWorker, SLOT(deleteLater()));                          //TB<-------!!
+    QObject::connect(this, SIGNAL(moveOrder(QByteArray)), uartWorker, SLOT(sendData(QByteArray)));              //TG
+    QObject::connect(uartWorker, SIGNAL(processBuffer(QByteArray)), this, SLOT(processFetchOrder(QByteArray))); //TG
 
 
     dbHandler.updateList();
@@ -62,7 +65,7 @@ bool mainWindow::actionHelper(){
     return 1;
 }
 
-//TT
+//TG
 bool mainWindow::actionHelper(entry targetEntry){
     //Guaranteed present
     QString sqlTxt;
@@ -123,7 +126,7 @@ bool mainWindow::insertHelper(){    //TT
 
 
 //TG
-bool mainWindow::removeHelper(){ //TT
+bool mainWindow::removeHelper(){
     lastSelectedItem=ui->clothList->selectedItems()[0];
     QString itemName=lastSelectedItem->text();
 
@@ -148,7 +151,7 @@ bool mainWindow::removeHelper(){ //TT
     return 0;
 }
 
-//TT
+//TG
 bool mainWindow::sendMoveOrder(){
     QByteArray payload;
     payload.append(0xAA);
@@ -161,7 +164,7 @@ bool mainWindow::sendMoveOrder(){
 }
 
 
-//TT
+//TG
 bool mainWindow::processFetchOrder(QByteArray buffer){
 
     static QString bigAhhArray[5][6] = {
@@ -177,10 +180,10 @@ bool mainWindow::processFetchOrder(QByteArray buffer){
     QString params[5];
 
     for(int i=0;i!=5;i++){
-        params[i]=bigAhhArray[i][buffer[i+1]];
+        params[i]=bigAhhArray[i][buffer[i]];
     }
 
-    QString sqlTxt = QString("Select * from prendas where Tipo Like '%1' and Color Like '%2' and Tela Like '%3' and Talla Like '%4' and Fit Like '%5' and presente=1")
+    QString sqlTxt = QString("Select * from prendas where Tipo Like '%1' and Color Like '%2' and Tela Like '%3' and Talla Like '%4' and Fit Like '%5' and Presente=1")
                          .arg(params[0],params[1],params[2],params[3],params[4]);
     // Tipo Color Tela Talla Fit
 
