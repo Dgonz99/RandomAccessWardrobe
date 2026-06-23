@@ -102,11 +102,10 @@ entry sqlDatabase::queryDb(QString sqlTxt){
     if(!executeQuery(sqlTxt)){
         qDebug()<<query.lastError().text();
     }
-    if(query.size()==0){
+    if(!query.next()){
         tmpEntry.id=0;  //0 id indicates no matching records
         return tmpEntry;
     }
-    query.next();
     tmpEntry=parseEntry();
     return tmpEntry;
 }

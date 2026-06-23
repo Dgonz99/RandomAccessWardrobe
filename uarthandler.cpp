@@ -1,7 +1,7 @@
 #include "uarthandler.h"
 
 //--------------------
-//ENTIRE UART CORE TT
+//ENTIRE UART CORE TG
 //--------------------
 
 
@@ -15,6 +15,7 @@ void uartHandler::start() {
     uartPort->setDataBits(QSerialPort::Data8);
     uartPort->setParity(QSerialPort::NoParity);
     uartPort->setStopBits(QSerialPort::OneStop);
+    uartPort->open(QIODevice::ReadWrite);
 
     connect(uartPort, &QSerialPort::readyRead, this, &uartHandler::onReadyRead);
 
@@ -29,6 +30,7 @@ void uartHandler::stop(){
 }
 
 void uartHandler::onReadyRead(){
+    buffer.append(uartPort->readAll());
     while (true) {
         int startIdx = buffer.indexOf(static_cast<char>(0xAA));
         if (startIdx < 0) {

@@ -9,7 +9,7 @@
 
 
 static qint32 baudRate=9600;
-static QString portName = "/dev/serial0";
+static QString portName = "/dev/ttyAMA0";
 
 class uartHandler : public QObject
 {
@@ -32,7 +32,7 @@ signals:
 public slots:
     void start();
     void stop();
-    void sendData(const QByteArray data); // called via queued connection
+    void sendData(QByteArray data); // called via queued connection
 
 
 private slots:
