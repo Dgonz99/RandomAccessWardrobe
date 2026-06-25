@@ -391,7 +391,7 @@ color: rgb(0, 0, 0);</string>
       <property name="geometry">
        <rect>
         <x>90</x>
-        <y>330</y>
+        <y>380</y>
         <width>89</width>
         <height>24</height>
        </rect>
@@ -408,6 +408,77 @@ color: rgb(0, 0, 0);</string>
         <width>256</width>
         <height>441</height>
        </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_8">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>330</y>
+        <width>91</width>
+        <height>16</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(255, 255, 255);</string>
+      </property>
+      <property name="text">
+       <string>Perchero</string>
+      </property>
+     </widget>
+     <widget class="QComboBox" name="pBox">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>350</y>
+        <width>131</width>
+        <height>24</height>
+       </rect>
+      </property>
+      <property name="currentIndex">
+       <number>3</number>
+      </property>
+      <item>
+       <property name="text">
+        <string>0</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>1</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>2</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Cualquiera</string>
+       </property>
+      </item>
+     </widget>
+     <widget class="QLineEdit" name="errorBox">
+      <property name="geometry">
+       <rect>
+        <x>30</x>
+        <y>440</y>
+        <width>191</width>
+        <height>29</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(224, 27, 36);</string>
+      </property>
+      <property name="frame">
+       <bool>false</bool>
+      </property>
+      <property name="echoMode">
+       <enum>QLineEdit::EchoMode::Normal</enum>
+      </property>
+      <property name="readOnly">
+       <bool>true</bool>
       </property>
      </widget>
     </widget>
@@ -440,6 +511,31 @@ color: rgb(0, 0, 0);</string>
         <height>131</height>
        </rect>
       </property>
+     </widget>
+     <widget class="QComboBox" name="viewFilterBox">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>111</width>
+        <height>29</height>
+       </rect>
+      </property>
+      <item>
+       <property name="text">
+        <string>Todos</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Presentes</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Ausentes</string>
+       </property>
+      </item>
      </widget>
     </widget>
    </widget>

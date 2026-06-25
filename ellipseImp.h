@@ -4,6 +4,7 @@
 #include <QGraphicsEllipseItem>
 #include <QBrush>
 #include <QColor>
+#include <QRgb>
 #include "sqldatabase.h"
 #include "graphicsImp.h"
 
@@ -27,9 +28,10 @@ public:
 
     void setup(int _rack,int _pos, QGraphicsTextItem* label);
     void linkEntry();                   //Overload for clearing link
-    void linkEntry(entry* newEntry);
+    void linkEntry(entry* newEntry, int displaySetting);
     void setSelected();
     void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
+    void evalPresence(int setting);
 
 protected:
     QVariant itemChange(GraphicsItemChange change, const QVariant &value) override;
@@ -37,6 +39,7 @@ protected:
 private:
     bool selected=0;
     QBrush selfColor;
+    QBrush displayBrush;
 
 
 signals:

@@ -119,7 +119,7 @@ bool sqlDatabase::insertEntry(std::vector<QString> uiData, int rack, int pos){ /
     executeQuery(sqlTxt);
     updateList();
     lastQuery=clothList[clothList.size()-1];
-    return 0;
+    return 1;
 }
 
 //TT
@@ -142,7 +142,7 @@ bool sqlDatabase::removeEntry(QString targetName){ //TW
 
 
 
-    return 0;
+    return 1;
 }
 
 //TG

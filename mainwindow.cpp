@@ -29,6 +29,7 @@ mainWindow::mainWindow(QWidget *parent)
     QObject::connect(uartThread, SIGNAL(finished()), uartWorker, SLOT(deleteLater()));                          //TB<-------!!
     QObject::connect(this, SIGNAL(moveOrder(QByteArray)), uartWorker, SLOT(sendData(QByteArray)));              //TG
     QObject::connect(uartWorker, SIGNAL(processBuffer(QByteArray)), this, SLOT(processFetchOrder(QByteArray))); //TG
+    QObject::connect(ui->viewFilterBox, SIGNAL(currentIndexChanged(int)), this, SLOT(updateGraphics()));
 
 
     dbHandler.updateList();
@@ -48,7 +49,7 @@ mainWindow::~mainWindow()
 
 //TG
 bool mainWindow::actionHelper(){
-
+    displayError();
     QString sqlTxt = QString(R"(SELECT * FROM prendas WHERE "Nombre"="%1")").arg(lastSelectedItem->text());
     entry targetEntry=dbHandler.queryDb(sqlTxt);
 
@@ -87,21 +88,37 @@ bool mainWindow::actionHelper(entry targetEntry){
 
 //TG
 bool mainWindow::insertHelper(){    //TT
+    displayError();
+    int pChoice=(ui->pBox->currentIndex());
+    bool tarExists=0;
     //Check if free space
     rEllipse* insertTarget;
     for(QGraphicsEllipseItem *gElement : graphicsList){
         rEllipse* item = dynamic_cast<rEllipse*>(gElement);
         if(item){
-            if(!item->clothItem){
+            if(!item->clothItem && !tarExists && (pChoice==3 || item->rack==pChoice)){
+                //Dead Block once found
                 insertTarget=item;
-                goto _found;
+                tarExists=1;
+            }
+            if(item->clothItem && item->clothItem->name==ui->nameBox->text()){
+                displayError("Same name forbidden! >:(");
+                goto _errorEscape;  //name check error escape
             }
         }
 
     }
-    return 0;   //No insert Target aka FULL
-    _found:     //Target Found, continue
 
+    //Error Escape
+    if(!tarExists){
+        displayError("No space :(");
+        ui->pBox->setCurrentIndex(3);
+        _errorEscape:
+
+        return 0;
+    }
+
+    //No error, continue
     //Allign
     posO=insertTarget->rack;
     posI=insertTarget->pos;
@@ -116,7 +133,7 @@ bool mainWindow::insertHelper(){    //TT
     uiData.push_back(ui->sizeBox->currentText());
     uiData.push_back(ui->fitBox->currentText());
     emit(callInsert(uiData,posO,posI));
-    insertTarget->linkEntry(dbHandler.lastQuery);
+    insertTarget->linkEntry(dbHandler.lastQuery, ui->viewFilterBox->currentIndex());
     ui->mainTab->setCurrentIndex(1);
     ui->nameBox->clear();
     updateGraphics();
@@ -148,7 +165,7 @@ bool mainWindow::removeHelper(){
     displayList();
 
 
-    return 0;
+    return 1;
 }
 
 //TG
@@ -166,7 +183,7 @@ bool mainWindow::sendMoveOrder(){
 
 //TG
 bool mainWindow::processFetchOrder(QByteArray buffer){
-
+    displayError();
     static QString bigAhhArray[5][6] = {
 
     {"%","T-Shirt","Pantalon","Short","Camisa Manga Larga","Enagua"},
@@ -192,6 +209,7 @@ bool mainWindow::processFetchOrder(QByteArray buffer){
         //---------------------------------------
         //Find Error. Error Handling Logic Here
         //---------------------------------------
+        displayError("Cant find any matching record :O");
         return 0;
     }
     actionHelper(target);
@@ -249,6 +267,13 @@ bool mainWindow::displayObjectInfo(entry* objEntry){
 //TG
 bool mainWindow::clearList(){
     ui->listWidget->clear();
+    return 1;
+}
+
+bool mainWindow::displayError(QString errorText){
+    qDebug()<<errorText;
+    ui->errorBox->setText(errorText);
+
     return 1;
 }
 
@@ -312,7 +337,7 @@ bool mainWindow::generateGraphics(){
             QObject::connect(tempEllipsePointer, SIGNAL(clicked(entry*)), this, SLOT(displayObjectInfo(entry*)));
             for(int entryIndex=0;entryIndex!=dbHandler.clothList.size();entryIndex++){
                 if(k==dbHandler.clothList[entryIndex]->rack && i==dbHandler.clothList[entryIndex]->pos){
-                    tempEllipsePointer->linkEntry(dbHandler.clothList[entryIndex]);
+                    tempEllipsePointer->linkEntry(dbHandler.clothList[entryIndex], ui->viewFilterBox->currentIndex());
                 }
             }
 
@@ -356,7 +381,8 @@ bool mainWindow::updateGraphics(){
         for(int i=0;i!=5;i++){
             iX=tX+qCos(qDegreesToRadians(72*(i-posI)+90))*iRad;
             iY=tY+qSin(qDegreesToRadians(72*(i-posI)+90))*iRad;
-            graphicsList[elementIterator++]->setPos(iX,iY);
+            graphicsList[elementIterator]->setPos(iX,iY);
+            dynamic_cast<rEllipse*>(graphicsList[elementIterator++])->evalPresence(ui->viewFilterBox->currentIndex());
 
 
         }

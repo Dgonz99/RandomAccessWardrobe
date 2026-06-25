@@ -13,6 +13,7 @@ void rEllipse::linkEntry(){
     this->selfColor=Qt::transparent;
     this->selfTextColor=Qt::white;
     this->setBrush(selfColor);
+    this->displayBrush=selfColor;
     this->label->setDefaultTextColor(selfTextColor);
     this->label->setPlainText(QString::number(pos));
     QRectF tb = label->boundingRect();
@@ -20,7 +21,7 @@ void rEllipse::linkEntry(){
 }
 
 //TG
-void rEllipse::linkEntry(entry* newEntry)
+void rEllipse::linkEntry(entry* newEntry, int displaySetting)
 {
     clothItem = newEntry;
 
@@ -46,9 +47,9 @@ void rEllipse::linkEntry(entry* newEntry)
         _tmpBrush = QBrush(QColor(92,64,51));
         selfTextColor=Qt::white;
     }
-    selfColor=_tmpBrush;
+    this->selfColor=_tmpBrush;
+    evalPresence(displaySetting);
     this->label->setDefaultTextColor(selfTextColor);
-    this->setBrush(_tmpBrush);
     this->label->setPlainText(clothItem->name);
     QRectF tb = label->boundingRect();
     label->setPos(-(tb.width()/2), -(tb.height()/2));
@@ -95,7 +96,39 @@ void rEllipse::setup(int _rack, int _pos, QGraphicsTextItem* _label)
 //TG
 void rEllipse::clearSelected()
 {
-    this->setBrush(selfColor);
+    this->setBrush(displayBrush);
     this->label->setDefaultTextColor(selfTextColor);
 
 }
+
+//TG
+void rEllipse::evalPresence(int setting){
+    if(!clothItem){displayBrush=QBrush(Qt::transparent);return;}
+
+
+    switch(setting){
+        case 0:{
+            if(clothItem->present){displayBrush=selfColor;}
+            else{displayBrush=QBrush(selfColor.color(),Qt::DiagCrossPattern);}
+            break;
+        }
+        case 1:{
+            if(clothItem->present){displayBrush=selfColor;}
+            else{displayBrush=QBrush(Qt::transparent);}
+            break;
+        }
+        case 2:{
+            if(!clothItem->present){displayBrush=selfColor;}
+            else{displayBrush=QBrush(Qt::transparent);}
+            break;
+        }
+     }
+
+
+    this->setBrush(displayBrush);
+}
+
+
+
+
+
