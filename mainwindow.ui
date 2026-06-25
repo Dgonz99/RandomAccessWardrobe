@@ -512,6 +512,31 @@ color: rgb(0, 0, 0);</string>
        </rect>
       </property>
      </widget>
+     <widget class="QComboBox" name="viewFilterBox">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>111</width>
+        <height>29</height>
+       </rect>
+      </property>
+      <item>
+       <property name="text">
+        <string>Todos</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Presentes</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>Ausentes</string>
+       </property>
+      </item>
+     </widget>
     </widget>
    </widget>
   </widget>

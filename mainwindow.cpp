@@ -29,6 +29,7 @@ mainWindow::mainWindow(QWidget *parent)
     QObject::connect(uartThread, SIGNAL(finished()), uartWorker, SLOT(deleteLater()));                          //TB<-------!!
     QObject::connect(this, SIGNAL(moveOrder(QByteArray)), uartWorker, SLOT(sendData(QByteArray)));              //TG
     QObject::connect(uartWorker, SIGNAL(processBuffer(QByteArray)), this, SLOT(processFetchOrder(QByteArray))); //TG
+    QObject::connect(ui->viewFilterBox, SIGNAL(currentIndexChanged(int)), this, SLOT(updateGraphics()));
 
 
     dbHandler.updateList();
@@ -132,7 +133,7 @@ bool mainWindow::insertHelper(){    //TT
     uiData.push_back(ui->sizeBox->currentText());
     uiData.push_back(ui->fitBox->currentText());
     emit(callInsert(uiData,posO,posI));
-    insertTarget->linkEntry(dbHandler.lastQuery);
+    insertTarget->linkEntry(dbHandler.lastQuery, ui->viewFilterBox->currentIndex());
     ui->mainTab->setCurrentIndex(1);
     ui->nameBox->clear();
     updateGraphics();
@@ -336,7 +337,7 @@ bool mainWindow::generateGraphics(){
             QObject::connect(tempEllipsePointer, SIGNAL(clicked(entry*)), this, SLOT(displayObjectInfo(entry*)));
             for(int entryIndex=0;entryIndex!=dbHandler.clothList.size();entryIndex++){
                 if(k==dbHandler.clothList[entryIndex]->rack && i==dbHandler.clothList[entryIndex]->pos){
-                    tempEllipsePointer->linkEntry(dbHandler.clothList[entryIndex]);
+                    tempEllipsePointer->linkEntry(dbHandler.clothList[entryIndex], ui->viewFilterBox->currentIndex());
                 }
             }
 
@@ -380,7 +381,8 @@ bool mainWindow::updateGraphics(){
         for(int i=0;i!=5;i++){
             iX=tX+qCos(qDegreesToRadians(72*(i-posI)+90))*iRad;
             iY=tY+qSin(qDegreesToRadians(72*(i-posI)+90))*iRad;
-            graphicsList[elementIterator++]->setPos(iX,iY);
+            graphicsList[elementIterator]->setPos(iX,iY);
+            dynamic_cast<rEllipse*>(graphicsList[elementIterator++])->evalPresence(ui->viewFilterBox->currentIndex());
 
 
         }

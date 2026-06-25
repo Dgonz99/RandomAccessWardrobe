@@ -42,7 +42,7 @@ public:
 
 private:
     bool generateGraphics();
-    bool updateGraphics();
+
 
 
     QListWidgetItem* lastSelectedItem=nullptr;
@@ -68,6 +68,7 @@ public slots:
     bool clearList();
     bool processFetchOrder(QByteArray buffer);
     bool displayError(QString errorText="");
+    bool updateGraphics();
 
 
 
