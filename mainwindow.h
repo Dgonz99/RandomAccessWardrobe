@@ -67,6 +67,7 @@ public slots:
     bool displayObjectInfo(entry* objEntry);
     bool clearList();
     bool processFetchOrder(QByteArray buffer);
+    bool displayError(QString errorText="");
 
 
 

@@ -48,7 +48,7 @@ mainWindow::~mainWindow()
 
 //TG
 bool mainWindow::actionHelper(){
-
+    displayError();
     QString sqlTxt = QString(R"(SELECT * FROM prendas WHERE "Nombre"="%1")").arg(lastSelectedItem->text());
     entry targetEntry=dbHandler.queryDb(sqlTxt);
 
@@ -87,21 +87,37 @@ bool mainWindow::actionHelper(entry targetEntry){
 
 //TG
 bool mainWindow::insertHelper(){    //TT
+    displayError();
+    int pChoice=(ui->pBox->currentIndex());
+    bool tarExists=0;
     //Check if free space
     rEllipse* insertTarget;
     for(QGraphicsEllipseItem *gElement : graphicsList){
         rEllipse* item = dynamic_cast<rEllipse*>(gElement);
         if(item){
-            if(!item->clothItem){
+            if(!item->clothItem && !tarExists && (pChoice==3 || item->rack==pChoice)){
+                //Dead Block once found
                 insertTarget=item;
-                goto _found;
+                tarExists=1;
+            }
+            if(item->clothItem && item->clothItem->name==ui->nameBox->text()){
+                displayError("Same name forbidden! >:(");
+                goto _errorEscape;  //name check error escape
             }
         }
 
     }
-    return 0;   //No insert Target aka FULL
-    _found:     //Target Found, continue
 
+    //Error Escape
+    if(!tarExists){
+        displayError("No space :(");
+        ui->pBox->setCurrentIndex(3);
+        _errorEscape:
+
+        return 0;
+    }
+
+    //No error, continue
     //Allign
     posO=insertTarget->rack;
     posI=insertTarget->pos;
@@ -148,7 +164,7 @@ bool mainWindow::removeHelper(){
     displayList();
 
 
-    return 0;
+    return 1;
 }
 
 //TG
@@ -166,7 +182,7 @@ bool mainWindow::sendMoveOrder(){
 
 //TG
 bool mainWindow::processFetchOrder(QByteArray buffer){
-
+    displayError();
     static QString bigAhhArray[5][6] = {
 
     {"%","T-Shirt","Pantalon","Short","Camisa Manga Larga","Enagua"},
@@ -192,6 +208,7 @@ bool mainWindow::processFetchOrder(QByteArray buffer){
         //---------------------------------------
         //Find Error. Error Handling Logic Here
         //---------------------------------------
+        displayError("Cant find any matching record :O");
         return 0;
     }
     actionHelper(target);
@@ -249,6 +266,13 @@ bool mainWindow::displayObjectInfo(entry* objEntry){
 //TG
 bool mainWindow::clearList(){
     ui->listWidget->clear();
+    return 1;
+}
+
+bool mainWindow::displayError(QString errorText){
+    qDebug()<<errorText;
+    ui->errorBox->setText(errorText);
+
     return 1;
 }
 
