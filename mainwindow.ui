@@ -464,8 +464,8 @@ color: rgb(0, 0, 0);</string>
        <rect>
         <x>30</x>
         <y>440</y>
-        <width>191</width>
-        <height>29</height>
+        <width>351</width>
+        <height>51</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -481,6 +481,248 @@ color: rgb(0, 0, 0);</string>
        <bool>true</bool>
       </property>
      </widget>
+     <widget class="QFrame" name="frame">
+      <property name="geometry">
+       <rect>
+        <x>380</x>
+        <y>10</y>
+        <width>151</width>
+        <height>241</height>
+       </rect>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::Shape::StyledPanel</enum>
+      </property>
+      <property name="frameShadow">
+       <enum>QFrame::Shadow::Raised</enum>
+      </property>
+      <widget class="QComboBox" name="clothBox_2">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>40</y>
+         <width>131</width>
+         <height>24</height>
+        </rect>
+       </property>
+       <item>
+        <property name="text">
+         <string>Cualquiera</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>T-Shirt</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Pantalon</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Short</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Camisa Manga Larga</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Enagua</string>
+        </property>
+       </item>
+      </widget>
+      <widget class="QComboBox" name="colourBox_2">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>70</y>
+         <width>131</width>
+         <height>24</height>
+        </rect>
+       </property>
+       <item>
+        <property name="text">
+         <string>Cualquiera</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Blanco</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Negro</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Azul</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Cafe</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Gris</string>
+        </property>
+       </item>
+      </widget>
+      <widget class="QComboBox" name="fabricBox_2">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>100</y>
+         <width>131</width>
+         <height>24</height>
+        </rect>
+       </property>
+       <item>
+        <property name="text">
+         <string>Cualquiera</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Denim</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Algodon</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Polyester</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Seda</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Lino</string>
+        </property>
+       </item>
+      </widget>
+      <widget class="QComboBox" name="sizeBox_2">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>130</y>
+         <width>131</width>
+         <height>24</height>
+        </rect>
+       </property>
+       <item>
+        <property name="text">
+         <string>Cualquiera</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>S</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>M</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>L</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>XL</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>XLL</string>
+        </property>
+       </item>
+      </widget>
+      <widget class="QComboBox" name="fitBox_2">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>160</y>
+         <width>131</width>
+         <height>24</height>
+        </rect>
+       </property>
+       <item>
+        <property name="text">
+         <string>Cualquiera</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Regular</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Skinny</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Slim</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Loose</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Oversized</string>
+        </property>
+       </item>
+      </widget>
+      <widget class="QLabel" name="label_9">
+       <property name="geometry">
+        <rect>
+         <x>30</x>
+         <y>10</y>
+         <width>85</width>
+         <height>21</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Filtros</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="clearButton">
+       <property name="geometry">
+        <rect>
+         <x>40</x>
+         <y>200</y>
+         <width>71</width>
+         <height>31</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Clear</string>
+       </property>
+      </widget>
+     </widget>
     </widget>
     <widget class="QWidget" name="inTab">
      <property name="sizePolicy">
@@ -490,7 +732,7 @@ color: rgb(0, 0, 0);</string>
       </sizepolicy>
      </property>
      <attribute name="title">
-      <string>Informe</string>
+      <string>Grafico</string>
      </attribute>
      <widget class="QGraphicsView" name="gView">
       <property name="geometry">
@@ -537,6 +779,22 @@ color: rgb(0, 0, 0);</string>
        </property>
       </item>
      </widget>
+     <widget class="QPushButton" name="graphicActionButton">
+      <property name="enabled">
+       <bool>false</bool>
+      </property>
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>30</y>
+        <width>101</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
     </widget>
    </widget>
   </widget>
@@ -561,8 +819,8 @@ color: rgb(0, 0, 0);</string>
    <slot>insertHelper()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>136</x>
-     <y>404</y>
+     <x>138</x>
+     <y>466</y>
     </hint>
     <hint type="destinationlabel">
      <x>399</x>
@@ -602,11 +860,125 @@ color: rgb(0, 0, 0);</string>
     </hint>
    </hints>
   </connection>
+  <connection>
+   <sender>graphicActionButton</sender>
+   <signal>clicked()</signal>
+   <receiver>mainWindow</receiver>
+   <slot>actionHelper()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>52</x>
+     <y>108</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>399</x>
+     <y>299</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>clothBox_2</sender>
+   <signal>currentIndexChanged(int)</signal>
+   <receiver>mainWindow</receiver>
+   <slot>displayList()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>483</x>
+     <y>124</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>-46</x>
+     <y>492</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>colourBox_2</sender>
+   <signal>currentIndexChanged(int)</signal>
+   <receiver>mainWindow</receiver>
+   <slot>displayList()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>423</x>
+     <y>160</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>940</x>
+     <y>212</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>fabricBox_2</sender>
+   <signal>currentIndexChanged(int)</signal>
+   <receiver>mainWindow</receiver>
+   <slot>displayList()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>407</x>
+     <y>182</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>939</x>
+     <y>206</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>sizeBox_2</sender>
+   <signal>currentIndexChanged(int)</signal>
+   <receiver>mainWindow</receiver>
+   <slot>displayList()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>422</x>
+     <y>214</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>963</x>
+     <y>251</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>fitBox_2</sender>
+   <signal>currentIndexChanged(int)</signal>
+   <receiver>mainWindow</receiver>
+   <slot>displayList()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>412</x>
+     <y>248</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>915</x>
+     <y>279</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>clearButton</sender>
+   <signal>clicked()</signal>
+   <receiver>mainWindow</receiver>
+   <slot>resetFilters()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>457</x>
+     <y>288</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>399</x>
+     <y>299</y>
+    </hint>
+   </hints>
+  </connection>
  </connections>
  <slots>
   <slot>fetchHelper()</slot>
   <slot>removeHelper()</slot>
   <slot>actionHelper()</slot>
   <slot>insertHelper()</slot>
+  <slot>displayList()</slot>
+  <slot>resetFilters()</slot>
  </slots>
 </ui>

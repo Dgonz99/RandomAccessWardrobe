@@ -110,6 +110,7 @@ entry sqlDatabase::queryDb(QString sqlTxt){
     return tmpEntry;
 }
 
+
 //TG
 bool sqlDatabase::insertEntry(std::vector<QString> uiData, int rack, int pos){ //TW
 

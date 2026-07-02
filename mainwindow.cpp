@@ -17,6 +17,8 @@ mainWindow::mainWindow(QWidget *parent)
     QObject::connect(disp, SIGNAL(clearSelection()), this, SLOT(clearList()));//TG
 
 
+
+
     //--------------------
     //ENTIRE UART CORE TG
     //--------------------
@@ -37,6 +39,8 @@ mainWindow::mainWindow(QWidget *parent)
     ui->gView->setScene(disp);
     ui->gView->show();
 
+    ui->graphicActionButton->hide();
+
 
 
 }
@@ -50,19 +54,25 @@ mainWindow::~mainWindow()
 //TG
 bool mainWindow::actionHelper(){
     displayError();
-    QString sqlTxt = QString(R"(SELECT * FROM prendas WHERE "Nombre"="%1")").arg(lastSelectedItem->text());
-    entry targetEntry=dbHandler.queryDb(sqlTxt);
-
-    posO=targetEntry.rack;
-    posI=targetEntry.pos;
+    bool dealloc=0;
+    entry* targetEntry=lastSelectedEntry;
+    QString sqlTxt;
+    if(!targetEntry){
+        sqlTxt = QString(R"(SELECT * FROM prendas WHERE "Nombre"="%1")").arg(lastSelectedItem->text());
+        targetEntry= new entry(dbHandler.queryDb(sqlTxt));dealloc=1;
+    }
+    posO=targetEntry->rack;
+    posI=targetEntry->pos;
     sendMoveOrder();
 
-    sqlTxt=QString("UPDATE prendas SET presente=%1 WHERE id=%2").arg((QString::number(!(bool)targetEntry.present)),QString::number(targetEntry.id));
-    if(targetEntry.present){ui->mainTab->setCurrentIndex(1);}
+    sqlTxt=QString("UPDATE prendas SET presente=%1 WHERE id=%2").arg((QString::number(!(bool)targetEntry->present)),QString::number(targetEntry->id));
     dbHandler.performAction(sqlTxt);
-    dbHandler.updateList(targetEntry.id);
+    dbHandler.updateList(targetEntry->id);
 
     updateGraphics();
+    clearList();
+    ui->actionButton->setDisabled(1);
+    if(dealloc){delete targetEntry;}
     return 1;
 }
 
@@ -77,7 +87,6 @@ bool mainWindow::actionHelper(entry targetEntry){
 
 
     sqlTxt=QString("UPDATE prendas SET presente=%1 WHERE id=%2").arg((QString::number(!(bool)targetEntry.present)),QString::number(targetEntry.id));
-    if(targetEntry.present){ui->mainTab->setCurrentIndex(1);}
     dbHandler.performAction(sqlTxt);
     dbHandler.updateList(targetEntry.id);
 
@@ -111,7 +120,7 @@ bool mainWindow::insertHelper(){    //TT
 
     //Error Escape
     if(!tarExists){
-        displayError("No space :(");
+        displayError("No space :(  Changed rack to any");
         ui->pBox->setCurrentIndex(3);
         _errorEscape:
 
@@ -134,7 +143,6 @@ bool mainWindow::insertHelper(){    //TT
     uiData.push_back(ui->fitBox->currentText());
     emit(callInsert(uiData,posO,posI));
     insertTarget->linkEntry(dbHandler.lastQuery, ui->viewFilterBox->currentIndex());
-    ui->mainTab->setCurrentIndex(1);
     ui->nameBox->clear();
     updateGraphics();
 
@@ -220,10 +228,26 @@ bool mainWindow::processFetchOrder(QByteArray buffer){
 //TG
 bool mainWindow::displayList(){
     ui->clothList->clear();
+    QString typeF =ui->clothBox_2->currentText();
+    QString colorF =ui->colourBox_2->currentText();
+    QString fabricF =ui->fabricBox_2->currentText();
+    QString sizeF =ui->sizeBox_2->currentText();
+    QString fitF =ui->fitBox_2->currentText();
+
 
     for(int i=0;i!=dbHandler.clothList.size();i++){
-        new QListWidgetItem(dbHandler.clothList[i]->name, ui->clothList);
+        entry* evalObj = dbHandler.clothList[i];
+        if(
+            (typeF=="Cualquiera" || typeF==evalObj->tipo) &&
+            (colorF=="Cualquiera" || colorF==evalObj->color) &&
+            (fabricF=="Cualquiera" || fabricF==evalObj->tela) &&
+            (sizeF=="Cualquiera" || sizeF==evalObj->talla) &&
+            (fitF=="Cualquiera" || fitF==evalObj->fit)
 
+            )
+            {
+            new QListWidgetItem(dbHandler.clothList[i]->name, ui->clothList);
+            }
     }
 
     return 1;
@@ -244,10 +268,24 @@ bool mainWindow::testItemActions(QListWidgetItem*item){
     return 1;
 }
 
+bool mainWindow::testItemActions(entry* target){
+
+
+    bool present = target->present;
+    ui->graphicActionButton->setEnabled(1);
+    if(present){ui->graphicActionButton->setText("Extraer");}
+    else{ui->graphicActionButton->setText("Devolver");}
+
+    return 1;
+}
+
 //TG
 bool mainWindow::displayObjectInfo(entry* objEntry){
     ui->listWidget->clear();
     if(!objEntry){return 1;}
+    this->selectHelper(1);
+    this->testItemActions(objEntry);
+    this->lastSelectedEntry=objEntry;
     new QListWidgetItem(objEntry->name, ui->listWidget);
     new QListWidgetItem(objEntry->color, ui->listWidget);
     new QListWidgetItem(objEntry->fit, ui->listWidget);
@@ -267,15 +305,46 @@ bool mainWindow::displayObjectInfo(entry* objEntry){
 //TG
 bool mainWindow::clearList(){
     ui->listWidget->clear();
+    this->selectHelper(0);
+    lastSelectedEntry=nullptr;
     return 1;
 }
 
 bool mainWindow::displayError(QString errorText){
-    qDebug()<<errorText;
+    if(errorText!=""){qDebug()<<errorText;}
     ui->errorBox->setText(errorText);
 
     return 1;
 }
+
+
+bool mainWindow::selectHelper(bool flag){
+        if(flag){
+        ui->graphicActionButton->show();
+
+        return 1;
+    }
+    ui->graphicActionButton->hide();
+
+    return 1;
+}
+
+
+bool mainWindow::resetFilters(){
+    ui->clothBox_2->setCurrentIndex(0);
+    ui->colourBox_2->setCurrentIndex(0);
+    ui->fabricBox_2->setCurrentIndex(0);
+    ui->sizeBox_2->setCurrentIndex(0);
+    ui->fitBox_2->setCurrentIndex(0);
+
+    displayList();
+    return 1;
+}
+
+
+//-----------------------
+//     GRAPHICS CORE
+//-----------------------
 
 
 //TG
@@ -351,6 +420,8 @@ bool mainWindow::generateGraphics(){
     qDebug() << "GraphicsGen took" << timer.nsecsElapsed()/1000 << "micros";
     return 1;
 }
+
+
 
 //TG
 bool mainWindow::updateGraphics(){

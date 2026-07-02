@@ -48,8 +48,11 @@ private:
     QListWidgetItem* lastSelectedItem=nullptr;
     QThread *uartThread;
     uartHandler *uartWorker;
+    entry* lastSelectedEntry=nullptr;
     bool sendMoveOrder();
     bool actionHelper(entry targetEntry);
+    bool selectHelper(bool flag);
+    bool testItemActions(entry* target);
 
 
 
@@ -69,6 +72,8 @@ public slots:
     bool processFetchOrder(QByteArray buffer);
     bool displayError(QString errorText="");
     bool updateGraphics();
+    bool resetFilters();
+
 
 
 
